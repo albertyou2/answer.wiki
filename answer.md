@@ -24,6 +24,7 @@ emails := make(chan string, 500)
 var wg sync.WaitGroup
 
 // 创建工作goroutines
+
 for i := 0; i < workerCount; i++ {
 wg.Add(1)
 go func() {
@@ -35,6 +36,7 @@ fetchEmails(url, emails)
 }
 
 // 生成URLs
+
 for i := 1; i <= 100; i++ {
 url := fmt.Sprintf("https://jsonplaceholder.typicode.com/posts/%d/comments", i)
 urls <- url
@@ -42,10 +44,12 @@ urls <- url
 close(urls)
 
 // 等待工作goroutines完成
+
 wg.Wait()
 close(emails)
 
 // 将结果写入文件
+
 file, err := os.Create("emails.txt")
 if err != nil {
 panic(err)
